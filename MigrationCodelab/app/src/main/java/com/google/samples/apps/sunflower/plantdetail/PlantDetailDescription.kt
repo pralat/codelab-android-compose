@@ -17,6 +17,7 @@
 package com.google.samples.apps.sunflower.plantdetail
 
 import android.text.method.LinkMovementMethod
+import android.util.Log
 import android.widget.TextView
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -26,6 +27,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.runtime.remember
@@ -45,6 +47,9 @@ import com.google.samples.apps.sunflower.viewmodels.PlantDetailViewModel
 
 @Composable
 fun PlantDetailDescription(plantDetailViewModel: PlantDetailViewModel) {
+    // 1. Add logger here
+    LifecycleLogger()
+
     // Observes values coming from the VM's LiveData<Plant> field
     val plant by plantDetailViewModel.plant.observeAsState()
 
@@ -160,6 +165,15 @@ private fun PlantNamePreview() {
     MaterialTheme {
         Surface {
             PlantName("Apple")
+        }
+    }
+}
+@Composable
+fun LifecycleLogger() {
+    DisposableEffect(Unit) {
+        Log.d("ComposeLifecycle", ">>> Composition ENTERED")
+        onDispose {
+            Log.d("ComposeLifecycle", "<<< Composition DISPOSED")
         }
     }
 }

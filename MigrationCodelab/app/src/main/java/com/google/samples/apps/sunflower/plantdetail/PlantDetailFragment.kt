@@ -18,6 +18,7 @@ package com.google.samples.apps.sunflower.plantdetail
 
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -37,6 +38,8 @@ import com.google.samples.apps.sunflower.data.Plant
 import com.google.samples.apps.sunflower.databinding.FragmentPlantDetailBinding
 import com.google.samples.apps.sunflower.utilities.InjectorUtils
 import com.google.samples.apps.sunflower.viewmodels.PlantDetailViewModel
+import androidx.compose.ui.platform.ViewCompositionStrategy
+
 
 /**
  * A fragment representing a single Plant detail screen.
@@ -110,16 +113,29 @@ class PlantDetailFragment : Fragment() {
                     else -> false
                 }
             }
-            composeView.setContent {
-                // You're in Compose world!
-                MaterialTheme {
-                    PlantDetailDescription(plantDetailViewModel)
+            composeView.apply {
+                // Dispose the Composition when the view's LifecycleOwner
+                // is destroyed
+                setViewCompositionStrategy(
+                    ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed
+                )
+                setContent {
+                    // You're in Compose world!
+                    MaterialTheme {
+                        PlantDetailDescription(plantDetailViewModel)
+                    }
                 }
             }
         }
         setHasOptionsMenu(true)
 
         return binding.root
+    }
+
+    override fun onDestroyView() {
+        Log.d("ComposeLifecycle", "--- Fragment onDestroyView() STARTED ---")
+        super.onDestroyView()
+        Log.d("ComposeLifecycle", "--- Fragment onDestroyView() FINISHED ---")
     }
 
     // Helper function for calling a share functionality.
