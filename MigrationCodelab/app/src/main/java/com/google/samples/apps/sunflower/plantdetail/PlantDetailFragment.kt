@@ -39,6 +39,7 @@ import com.google.samples.apps.sunflower.databinding.FragmentPlantDetailBinding
 import com.google.samples.apps.sunflower.utilities.InjectorUtils
 import com.google.samples.apps.sunflower.viewmodels.PlantDetailViewModel
 import androidx.compose.ui.platform.ViewCompositionStrategy
+import com.google.samples.apps.sunflower.theme.SunflowerTheme
 
 
 /**
@@ -121,7 +122,7 @@ class PlantDetailFragment : Fragment() {
                 )
                 setContent {
                     // You're in Compose world!
-                    MaterialTheme {
+                    SunflowerTheme {
                         PlantDetailDescription(plantDetailViewModel)
                     }
                 }
